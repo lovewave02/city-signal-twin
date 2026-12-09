@@ -51,7 +51,7 @@ async function load() {
     })
     .join('');
 
-  map.on('load', () => {
+  const addMarkers = () => {
     for (const area of signals.areas) {
       new maplibregl.Marker({ color: colorByStress(area.stress_index) })
         .setLngLat([area.lon, area.lat])
@@ -62,7 +62,9 @@ async function load() {
         )
         .addTo(map);
     }
-  });
+  };
+  if (map.loaded()) addMarkers();
+  else map.once('load', addMarkers);
 }
 
 load().catch((e) => {
